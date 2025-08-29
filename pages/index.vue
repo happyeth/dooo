@@ -1,11 +1,11 @@
 <template>
   <div class="bg-white">
-    <HomeWelcomeSection class="animate-section fade-in" />
-    <HomePitchSection class="animate-section slide-left" />
-    <HomeProblemSection class="animate-section slide-right" />
-    <Burntout class="animate-section fade-in-up" />
-    <HomeSolutionSection class="animate-section scale-in" />
-    <HomeCtaSection class="animate-section fade-in" />
+    <HomeWelcomeSection />
+    <HomePitchSection  />
+    <HomeProblemSection  />
+    <Burntout />
+    <HomeSolutionSection  />
+    <HomeCtaSection />
   </div>
 </template>
 

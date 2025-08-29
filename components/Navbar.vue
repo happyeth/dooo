@@ -4,9 +4,7 @@
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between h-20 items-center">
-        <!-- Left Section -->
         <div class="flex items-center space-x-6">
-          <!-- Phone -->
           <div class="hidden md:flex items-center space-x-2 animate-fade-in">
             <svg
               class="w-5 h-5 text-teal-600"
@@ -18,13 +16,13 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M3 5a2 2 0 012-2h3.28a1 1 0 
-                   01.948.684l1.498 4.493a1 1 0 
-                   01-.502 1.21l-2.257 1.13a11.042 
-                   11.042 0 005.516 5.516l1.13-2.257a1 
-                   1 0 011.21-.502l4.493 1.498a1 1 0 
-                   01.684.949V19a2 2 0 01-2 2h-1C9.716 
-                   21 3 14.284 3 6V5z"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0
+                  01.948.684l1.498 4.493a1 1 0
+                  01-.502 1.21l-2.257 1.13a11.042
+                  11.042 0 005.516 5.516l1.13-2.257a1
+                  1 0 011.21-.502l4.493 1.498a1 1 0
+                  01.684.949V19a2 2 0 01-2 2h-1C9.716
+                  21 3 14.284 3 6V5z"
               ></path>
             </svg>
             <span class="text-slate-800 font-semibold">
@@ -32,18 +30,15 @@
             </span>
           </div>
 
-         <NuxtLink to="/" class="flex items-center relative">
-  <img
-    src="~/assets/images/doclogo.png"
-    alt="DOC2DOC Logo"
-    class="h-[120px] w-[120px]"
-  />
-</NuxtLink>
-
-
+          <NuxtLink to="/" class="flex items-center relative">
+            <img
+              src="~/assets/images/doclogo.png"
+              alt="DOC2DOC Logo"
+              class="h-[120px] w-[120px]"
+            />
+          </NuxtLink>
         </div>
 
-        <!-- Desktop Menu -->
         <div class="hidden md:flex items-center space-x-8">
           <NuxtLink
             v-for="link in navLinks"
@@ -59,7 +54,6 @@
           </NuxtLink>
         </div>
 
-        <!-- CTA -->
         <div class="hidden md:flex items-center">
           <NuxtLink
             to="/contact"
@@ -72,15 +66,29 @@
           </NuxtLink>
         </div>
 
-        <!-- Mobile Button -->
         <div class="md:hidden flex items-center">
           <button
             @click="isOpen = !isOpen"
             class="p-2 rounded-md text-slate-800 hover:text-teal-600 transition-all duration-300"
           >
             <svg
+              v-show="isOpen"
               class="h-6 w-6 transform transition-all duration-300"
-              :class="{ 'rotate-90': isOpen }"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+            <svg
+              v-show="!isOpen"
+              class="h-6 w-6 transform transition-all duration-300"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -98,7 +106,6 @@
       </div>
     </div>
 
-    <!-- Mobile Menu -->
     <transition
       enter-active-class="transition ease-out duration-300"
       enter-from-class="opacity-0 -translate-y-5"
@@ -112,7 +119,6 @@
         class="md:hidden bg-white shadow-xl rounded-b-lg border-t border-teal-200"
       >
         <div class="px-2 pt-2 pb-4 space-y-2 sm:px-3 animate-fade-in">
-          <!-- Mobile Phone -->
           <div class="flex items-center space-x-2 px-4 py-3">
             <svg
               class="w-5 h-5 text-teal-600"
@@ -124,13 +130,13 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M3 5a2 2 0 012-2h3.28a1 1 0 
-                   01.948.684l1.498 4.493a1 1 0 
-                   01-.502 1.21l-2.257 1.13a11.042 
-                   11.042 0 005.516 5.516l1.13-2.257a1 
-                   1 0 011.21-.502l4.493 1.498a1 1 0 
-                   01.684.949V19a2 2 0 01-2 2h-1C9.716 
-                   21 3 14.284 3 6V5z"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0
+                  01.948.684l1.498 4.493a1 1 0
+                  01-.502 1.21l-2.257 1.13a11.042
+                  11.042 0 005.516 5.516l1.13-2.257a1
+                  1 0 011.21-.502l4.493 1.498a1 1 0
+                  01.684.949V19a2 2 0 01-2 2h-1C9.716
+                  21 3 14.284 3 6V5z"
               ></path>
             </svg>
             <span class="text-slate-800 font-semibold">
@@ -138,7 +144,6 @@
             </span>
           </div>
 
-          <!-- Mobile Links -->
           <NuxtLink
             v-for="link in navLinks"
             :key="link.path"
@@ -156,7 +161,6 @@
             {{ link.name }}
           </NuxtLink>
 
-          <!-- Mobile CTA -->
           <div class="pt-2">
             <NuxtLink
               to="/contact"

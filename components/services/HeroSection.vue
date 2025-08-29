@@ -6,7 +6,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
       <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
         Physician-Powered
-        <span class="block bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-green-500 animate-text-glow">
+        <span class="block bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-green-500">
           Medical Scribing
         </span>
       </h1>

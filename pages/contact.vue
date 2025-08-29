@@ -1,9 +1,7 @@
 <template>
   <div class="bg-white">
 
-    <!-- Hero Section -->
     <section class="relative bg-gradient-to-br from-teal-50 via-white to-green-50 overflow-hidden animate-section fade-in">
-      <!-- Floating decorative circles -->
       <div class="absolute top-0 left-0 w-64 h-64 bg-teal-200/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 animate-pulse-slow"></div>
       <div class="absolute bottom-0 right-0 w-80 h-80 bg-green-200/30 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 animate-pulse-slow delay-1000"></div>
 
@@ -22,7 +20,6 @@
           Reach out to learn how our physician-led virtual scribes can save you hours each week.
         </p>
 
-        <!-- CTA buttons -->
         <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <button class="px-8 py-3 rounded-full text-lg font-semibold text-white bg-gradient-to-r from-teal-600 to-green-500 hover:from-teal-700 hover:to-green-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
             Get Started
@@ -34,12 +31,10 @@
       </div>
     </section>
 
-    <!-- Contact Form Section -->
-    <section class="py-20 bg-green-50 animate-section slide-left">
+    <section class="py-20 bg-green-50 animate-section">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="lg:grid lg:grid-cols-2 lg:gap-16">
 
-          <!-- Contact Form Card -->
           <div class="mb-16 lg:mb-0">
             <div class="bg-white p-8 rounded-2xl shadow-xl border border-green-100 transform hover:scale-105 transition-transform duration-300">
               <h2 class="text-2xl font-bold text-teal-900 mb-6 flex items-center">
@@ -98,7 +93,6 @@
             </div>
           </div>
 
-          <!-- Contact Info & Demo -->
           <div class="space-y-8">
             <div class="bg-white p-8 rounded-2xl shadow-xl border border-green-100 transform hover:scale-105 transition-transform duration-300">
               <h2 class="text-2xl font-bold text-teal-900 mb-6 flex items-center">
@@ -141,8 +135,7 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="py-20 bg-green-50 animate-section slide-right">
+    <section class="py-20 bg-green-50 animate-section">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="text-center mb-16">
           <span class="inline-block px-4 py-2 text-sm font-semibold text-green-600 bg-green-100 rounded-full mb-4">
@@ -174,7 +167,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { 
+import {
   PhoneIcon,
   EnvelopeIcon,
   MapPinIcon,
@@ -235,12 +228,7 @@ onMounted(() => {
 </script>
 
 <style>
-@keyframes textGlow {
-  0%, 100% { text-shadow: 0 0 5px rgba(13,148,136,0.5), 0 0 10px rgba(34,197,94,0.5); }
-  50% { text-shadow: 0 0 10px rgba(13,148,136,0.8), 0 0 20px rgba(34,197,94,0.7); }
-}
-.animate-text-glow { animation: textGlow 2.5s infinite ease-in-out; }
-
+/* Removed slide animations */
 @keyframes pulse-slow {
   0%, 100% { transform: scale(1); opacity: 0.6; }
   50% { transform: scale(1.05); opacity: 0.8; }
@@ -251,46 +239,11 @@ onMounted(() => {
 /* Animation styles */
 .animate-section {
   opacity: 0;
-  transition: all 1s ease-in-out;
+  transition: opacity 1s ease-in-out;
 }
 
 .animate-section.visible {
   opacity: 1;
 }
 
-.slide-left {
-  transform: translateX(-50px);
-}
-
-.slide-left.visible {
-  transform: translateX(0);
-}
-
-.slide-right {
-  transform: translateX(50px);
-}
-
-.slide-right.visible {
-  transform: translateX(0);
-}
-
-.fade-in-up {
-  transform: translateY(50px);
-}
-
-.fade-in-up.visible {
-  transform: translateY(0);
-}
-
-.scale-in {
-  transform: scale(0.8);
-}
-
-.scale-in.visible {
-  transform: scale(1);
-}
-
-.fade-in {
-  /* Just opacity for simple fade */
-}
 </style>

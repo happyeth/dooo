@@ -4,12 +4,12 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/tailwindcss'],
   css: ['~/assets/css/main.css'],
-  
+
   // Add this route rule to ignore API.php requests
   routeRules: {
     '/api.php': { ssr: false, prerender: false }
   },
-  
+
   // Optional: Nitro proxy configuration for development
   nitro: {
     devProxy: {
@@ -17,6 +17,15 @@ export default defineNuxtConfig({
         target: 'http://localhost',
         changeOrigin: true,
       }
+    }
+  },
+
+  // Add favicon from public
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/icon.png' }
+      ]
     }
   }
 })

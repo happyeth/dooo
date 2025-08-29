@@ -11,7 +11,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 sm:py-40 lg:px-8 text-center">
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
         <span class="block">About</span>
-        <span class="block bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-green-500 animate-text-glow">Doc2Doc</span>
+        <span class="block bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-green-500 ">Doc2Doc</span>
       </h1>
       <p class="text-lg sm:text-xl md:text-2xl text-slate-700 max-w-3xl mx-auto mb-8">
         Physician-powered solutions designed by doctors, for doctors — enabling you to focus on what matters most: <span class="font-semibold text-teal-600">patient care</span>.

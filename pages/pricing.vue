@@ -1,10 +1,10 @@
 <template>
   <div class="bg-white">
-    <PricingHeroSection class="animate-section fade-in" />
-    <PricingCards class="animate-section slide-left" />
-    <BenefitsSection class="animate-section slide-right" />
-    <PricingCustomSolutions class="animate-section fade-in-up" />
-    <PricingFinalCTA class="animate-section scale-in" />
+    <PricingHeroSection />
+    <PricingCards />
+    <BenefitsSection />
+    <PricingCustomSolutions />
+    <PricingFinalCTA />
   </div>
 </template>
 

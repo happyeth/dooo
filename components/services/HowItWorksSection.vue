@@ -18,7 +18,8 @@
           class="card relative"
           :class="{ 'is-flipped': flipped[i] }"
           @click="toggleFlip(i)"
-          @keydown.enter.space.prevent="toggleFlip(i)"
+          @keydown.enter.prevent="toggleFlip(i)"
+          @keydown.space.prevent="toggleFlip(i)"
           tabindex="0"
           role="button"
           :aria-label="`Flip card: ${service.title}`"
@@ -29,20 +30,40 @@
               class="card-front rounded-xl shadow-lg p-8 flex flex-col items-center justify-center"
               :style="{ borderTop: '4px solid ' + service.color }"
             >
-              <div class="mb-4 rounded-lg flex items-center justify-center h-12 w-12"
-                   :style="{ background: service.iconBg }">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" :stroke="service.iconColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" :d="service.icon"/>
+              <div
+                class="mb-4 rounded-lg flex items-center justify-center h-12 w-12"
+                :style="{ background: service.iconBg }"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  :stroke="service.iconColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.6"
+                    :d="service.icon"
+                  />
                 </svg>
               </div>
 
-              <h3 class="text-xl font-semibold text-slate-900 text-center">{{ service.title }}</h3>
+              <h3 class="text-xl font-semibold text-slate-900 text-center">
+                {{ service.title }}
+              </h3>
             </div>
 
             <!-- Back -->
-            <div class="card-back rounded-xl shadow-lg p-8 flex items-center justify-center text-center text-white"
-                 :style="{ background: 'linear-gradient(135deg,' + service.color + ', #0ea5a3)' }">
-              <p class="px-4 text-lg leading-relaxed">{{ service.description }}</p>
+            <div
+              class="card-back rounded-xl shadow-lg p-8 flex items-center justify-center text-center text-white"
+              :style="{ background: 'linear-gradient(135deg,' + service.color + ', #0ea5a3)' }"
+            >
+              <p class="px-4 text-lg leading-relaxed">
+                {{ service.description }}
+              </p>
             </div>
           </div>
         </div>
@@ -105,7 +126,6 @@ const services = [
   }
 ]
 
-// track flipped state for touch devices
 const flipped = ref(services.map(() => false))
 
 function toggleFlip(idx) {
@@ -114,15 +134,6 @@ function toggleFlip(idx) {
 </script>
 
 <style scoped>
-/* floating shapes */
-@keyframes float-slow {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
-.delay-5000 { animation-delay: 5s; }
-
-/* card flip layout */
 .card {
   perspective: 1000px;
   cursor: pointer;
@@ -131,46 +142,42 @@ function toggleFlip(idx) {
 .card-inner {
   position: relative;
   width: 100%;
-  min-height: 16rem; /* matches h-64 */
+  min-height: 16rem;
   transform-style: preserve-3d;
   transition: transform 0.75s cubic-bezier(.2,.9,.2,1);
 }
-/* flip on hover for pointer devices */
-.card:hover .card-inner { transform: rotateY(180deg); }
 
-/* flipped via click/touch */
-.card.is-flipped .card-inner { transform: rotateY(180deg); }
+/* Hover flip for desktop only */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card-inner {
+    transform: rotateY(180deg);
+  }
+}
 
-/* front/back faces */
+/* Click/tap flip for all */
+.card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
 .card-front,
 .card-back {
   position: absolute;
   inset: 0;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
 }
-
-/* back face rotated */
 .card-back {
   transform: rotateY(180deg);
 }
 
-/* small responsive polish */
-@media (hover: none) {
-  /* disable hover flipping on touch devices to avoid accidental flips */
-  .card:hover .card-inner { transform: none; }
+/* Subtle card lift on hover (desktop only) */
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(6,95,70,0.08);
+  }
 }
-
-/* subtle entrance */
-.card { transition: transform .3s ease, box-shadow .3s ease; }
-.card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(6,95,70,0.08); }
-
-/* glowing text helper (if you use it elsewhere) */
-@keyframes textGlow {
-  0%,100% { text-shadow: 0 0 6px rgba(13,148,136,0.45), 0 0 14px rgba(34,197,94,0.35); }
-  50% { text-shadow: 0 0 12px rgba(13,148,136,0.8), 0 0 24px rgba(34,197,94,0.6); }
-}
-.animate-text-glow { animation: textGlow 2.5s infinite ease-in-out; }
 </style>

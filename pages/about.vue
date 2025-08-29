@@ -1,10 +1,10 @@
 <template>
   <div class="bg-white">
-    <AboutHeroSection class="animate-section fade-in" />
-    <AboutValuesSection class="animate-section slide-left" />
-    <AboutStorySection class="animate-section slide-right" />
-    <AboutTeamSection class="animate-section fade-in-up" />
-    <AboutCtaSection class="animate-section scale-in" />
+    <AboutHeroSection />
+    <AboutValuesSection  />
+    <AboutStorySection  />
+    <AboutTeamSection  />
+    <AboutCtaSection  />
   </div>
 </template>
 

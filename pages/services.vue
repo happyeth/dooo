@@ -1,11 +1,11 @@
 <template>
   <div class="bg-white">
-    <ServicesHeroSection class="animate-section fade-in" />
-    <ServicesValueProposition class="animate-section slide-left" />
-    <HowItWorksSection class="animate-section slide-right" />
-    <ServicesSection class="animate-section fade-in-up" />
-    <BenefitsSection class="animate-section scale-in" />
-    <ServicesCtaSection class="animate-section fade-in" />
+    <ServicesHeroSection  />
+    <ServicesValueProposition  />
+    <HowItWorksSection  />
+    <ServicesSection  />
+    <BenefitsSection  />
+    <ServicesCtaSection  />
   </div>
 </template>
 
