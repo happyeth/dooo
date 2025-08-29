@@ -1,12 +1,11 @@
 <template>
   <div class="bg-white">
-    <ServicesHeroSection />
-    <ServicesValueProposition />
-    <ServicesSection />
-    <BenefitsSection />
-    <HowItWorksSection />
-    <TestimonialsSection />
-    <ServicesCtaSection />
+    <ServicesHeroSection class="animate-section fade-in" />
+    <ServicesValueProposition class="animate-section slide-left" />
+    <HowItWorksSection class="animate-section slide-right" />
+    <ServicesSection class="animate-section fade-in-up" />
+    <BenefitsSection class="animate-section scale-in" />
+    <ServicesCtaSection class="animate-section fade-in" />
   </div>
 </template>
 
@@ -16,7 +15,6 @@ import ServicesValueProposition from '@/components/services/ValueProposition.vue
 import ServicesSection from '@/components/services/ServicesSection.vue'
 import BenefitsSection from '@/components/services/BenefitsSection.vue'
 import HowItWorksSection from '@/components/services/HowItWorksSection.vue'
-import TestimonialsSection from '@/components/services/TestimonialsSection.vue'
 import ServicesCtaSection from '@/components/services/ServicesCtaSection.vue'
 
 export default {
@@ -27,8 +25,22 @@ export default {
     ServicesSection,
     BenefitsSection,
     HowItWorksSection,
-    TestimonialsSection,
     ServicesCtaSection
+  },
+  mounted() {
+    const sections = document.querySelectorAll('.animate-section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Trigger animation only once
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
   }
 }
 </script>
@@ -63,5 +75,51 @@ export default {
 }
 .text-yellow-600 {
   color: #ca8a04;
+}
+
+/* Animation styles */
+.animate-section {
+  opacity: 0;
+  transition: all 1s ease-in-out;
+}
+
+.animate-section.visible {
+  opacity: 1;
+}
+
+.slide-left {
+  transform: translateX(-50px);
+}
+
+.slide-left.visible {
+  transform: translateX(0);
+}
+
+.slide-right {
+  transform: translateX(50px);
+}
+
+.slide-right.visible {
+  transform: translateX(0);
+}
+
+.fade-in-up {
+  transform: translateY(50px);
+}
+
+.fade-in-up.visible {
+  transform: translateY(0);
+}
+
+.scale-in {
+  transform: scale(0.8);
+}
+
+.scale-in.visible {
+  transform: scale(1);
+}
+
+.fade-in {
+  /* Just opacity for simple fade */
 }
 </style>

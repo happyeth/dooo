@@ -3,14 +3,13 @@
   <div>
     <PageTransition />
     <NuxtPage />  <!-- Auto-injects route-matched pages -->
-    
-    
+    <NuxtLayout />
   </div>
   <Footer />
 </template>
 
 <script setup>
-// No backend needed
+
 </script>
 
 
